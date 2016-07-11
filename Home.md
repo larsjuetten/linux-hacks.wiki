@@ -1,13 +1,15 @@
-There are many useful commands. First is lsusb, which lists all connected usb devices. You should see there your usb adapter.
+Wifi not working
 
-Second is lspci, showing all devices connected to the PCI bus. In my case, for instance, I obtain (restricting the output to network devices only):
+There are many useful commands. First is `lsusb`, which lists all connected usb devices. You should see there your usb adapter.
+
+Second is `lspci`, showing all devices connected to the PCI bus. In my case, for instance, I obtain (restricting the output to network devices only):
 
 ```bash
  $ lspci -vnn | grep -i net
  00:19.0 Ethernet controller [0200]: Intel Corporation 82579LM Gigabit Network Connection [8086:1502] (rev 04)
  04:00.0 Network controller [0280]: Intel Corporation Centrino Advanced-N 6235 [8086:088e] (rev 24)
 ```
-This shows the all-important code of your wifi card, [8086:088e] in my case.
+This shows the all-important code of the wifi card, [8086:088e] in my case.
 
 Then you search for this code in Wikidevi: the page it finds says that the driver for my wireless card is iwlwifi in my case. It is important you use the code in square parentheses above, because producers often have several versions of a wifi adapter with different chips, sometimes even from different manufacturers (!!!) requiring different drivers. Thus the only certain way to identify your driver does not involve the adapter's name, but its code.
 
