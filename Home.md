@@ -1,6 +1,37 @@
 # Wifi not working
 
-There are many useful commands. First is `lsusb`, which lists all connected usb devices. You should see there your usb adapter.
+## Check Wifi-devices
+
+The output of command `iwconfig` should show something like:
+
+```bash
+$ iwconfig 
+lo        no wireless extensions.
+
+virbr0    no wireless extensions.
+
+virbr0-nic  no wireless extensions.
+
+eno1      no wireless extensions.
+
+docker0   no wireless extensions.
+
+wwp0s20u7c2i12  no wireless extensions.
+
+wlp2s0    IEEE 802.11abgn  ESSID:"WLAN-F72408"  
+          Mode:Managed  Frequency:2.412 GHz  Access Point: 7C:4F:B5:F7:24:AA   
+          Bit Rate=144.4 Mb/s   Tx-Power=20 dBm   
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:on
+          Link Quality=61/70  Signal level=-49 dBm  
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:0  Invalid misc:27   Missed beacon:0
+```
+
+My wireless device is `wlp2s0`. If it e.g. shows `no wireless extensions`, there is probably something wrong!
+
+If so, there are many useful commands to get it back running. First is `lsusb`, which lists all connected usb devices. You should see there your usb adapter.
 
 Second is `lspci`, showing all devices connected to the PCI bus. In my case, for instance, I obtain (restricting the output to network devices only):
 
