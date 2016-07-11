@@ -58,7 +58,6 @@ Now that we know the driver's name we first check whether we have it,
 If there is some output, we have it. Then we check that it really is suited to my card, as follows:
 
 ```bash
- $ modinfo iwlwifi | grep 8086 | grep 08B1
 $ modinfo iwlwifi | grep 8086  | grep 08B1
 alias:          pci:v00008086d000008B1sv*sd0000C420bc*sc*i*
 alias:          pci:v00008086d000008B1sv*sd0000C02Abc*sc*i*
@@ -115,15 +114,15 @@ reboot
 Lastly, we may check whether the adapter is up or down: from the previous output you see that my wifi card is given physical name 0 (corresponding to phy0) and logical name wlan0. I can search for its current status by means of:
 
 ```bash
- $ ip  link list dev wlan0
- 3: wlan0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN mode DORMANT group default qlen 1000 
- link/ether c8:f7:33:4c:cc:e1 brd ff:ff:ff:ff:ff:ff
+$ ip link show dev wlp2s0 
+4: wlp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DORMANT group default qlen 1000
+    link/ether f8:16:54:ad:fb:f6 brd ff:ff:ff:ff:ff:ff
 ```
 
 which clearly states it is UP. If it didn't, this command
 
 ```bash
-  sudo ip link set dev wlan0 up 
+$ ip link set wlp2s0 up
 ```
 
 would bring it up.
@@ -131,7 +130,7 @@ would bring it up.
 If all of this has been checked and is ok but your wifi still does not work, you can get useful info from the command:
 
 ```bash
-  dmesg | grep wlan0
+  dmesg | grep wlp2s0
 ```
 
 or wlan1 or whatever your wifi card is called.
