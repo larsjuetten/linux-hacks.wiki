@@ -1,3 +1,5 @@
+[Wifi not working](#wifi-not-working)
+
 # Wifi not working
 
 ## Check Wifi-devices
